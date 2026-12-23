@@ -21,6 +21,14 @@ export const RFC = 'PENDIENTE';
  * Pendiente confirmar si también es el domicilio legal que va en contratos.
  */
 export const DOMICILIO = 'Allende, San Jerónimo, 70110 Cd. Ixtepec, Oax.';
+/** El mismo domicilio separado en partes, para los datos estructurados. */
+export const DOMICILIO_PARTES = {
+  calle: 'Allende, San Jerónimo',
+  codigoPostal: '70110',
+  localidad: 'Cd. Ixtepec',
+  estado: 'Oaxaca',
+  pais: 'MX',
+};
 /** Versión corta para espacios reducidos. */
 export const DOMICILIO_CORTO = 'Cd. Ixtepec, Oax.';
 
@@ -43,7 +51,8 @@ export const CORREO_CONTACTO = 'PENDIENTE';
 export const CORREO_SOPORTE = 'PENDIENTE';
 export const CORREO_FACTURACION = 'PENDIENTE';
 
-export const SITIO_URL = 'https://PENDIENTE';
+/** Dominio publicado, sin diagonal final. */
+export const SITIO_URL = 'https://ranlinktelecom.mx';
 
 /** Redes sociales oficiales. Vacío hasta tener las URL reales. */
 export const REDES_SOCIALES: { red: 'facebook' | 'instagram' | 'tiktok' | 'x' | 'youtube' | 'linkedin'; url: string }[] = [];

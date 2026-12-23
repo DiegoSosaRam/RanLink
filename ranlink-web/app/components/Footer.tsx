@@ -54,10 +54,10 @@ const SECCIONES = [
   {
     titulo: "Empresa",
     enlaces: [
-      { label: "Sobre nosotros", href: "/#inicio" },
+      { label: "Sobre nosotros", href: RUTAS.nosotros },
       { label: "Buzón de quejas o sugerencias", href: RUTAS.buzonQuejas },
       { label: "Bolsa de trabajo", href: RUTAS.bolsaTrabajo },
-      { label: "Contacto", href: "/#contacto" },
+      { label: "Contacto", href: RUTAS.contacto },
     ],
   },
 ];

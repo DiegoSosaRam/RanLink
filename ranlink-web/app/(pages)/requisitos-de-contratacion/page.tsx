@@ -13,6 +13,7 @@ import { RUTAS } from "@/lib/rutas";
 export const metadata: Metadata = {
   title: `Requisitos para Contratación | ${NOMBRE_COMERCIAL}`,
   description: `Documentación básica que necesitas para contratar el servicio de ${NOMBRE_COMERCIAL}: identificación, comprobante de domicilio, correo, ubicación y datos fiscales.`,
+  alternates: { canonical: RUTAS.requisitos },
 };
 
 interface Requisito {

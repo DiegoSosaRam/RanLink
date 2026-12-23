@@ -24,7 +24,8 @@ export function ConsultaCobertura() {
 
   const consultar = (e: React.FormEvent) => {
     e.preventDefault();
-    const lugar = colonia.trim();
+    // Se lee del formulario: un agente puede llenarlo sin pasar por React.
+    const lugar = String(new FormData(e.currentTarget as HTMLFormElement).get("colonia") ?? colonia).trim();
     if (!lugar) {
       toast.error("Escribe tu colonia o localidad.");
       return;
@@ -41,8 +42,19 @@ export function ConsultaCobertura() {
   };
 
   return (
-    <form onSubmit={consultar} noValidate className="space-y-3">
+    <form
+      onSubmit={consultar}
+      noValidate
+      className="space-y-3"
+      // Atributos de WebMCP; van en un objeto porque React aún no los tipa.
+      {...{
+        toolname: "consultar_cobertura",
+        tooldescription: "Prepara la consulta de cobertura de internet de Ranlink para una colonia o localidad.",
+      }}
+    >
       <Input
+        name="colonia"
+        {...{ toolparamdescription: "Colonia o localidad donde se quiere el servicio" }}
         value={colonia}
         onChange={(e) => setColonia(e.target.value)}
         maxLength={120}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Scale } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
@@ -6,10 +7,12 @@ import { Dato } from "@/components/Pendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { SolicitarDocumentoLegal } from "@/components/SolicitarDocumentoLegal";
 import { CORREO_CONTACTO, NOMBRE_COMERCIAL, SITIO_URL, TELEFONO, correoHref, esPendiente, telefonoHref } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Código de Ética | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el código de ética de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.codigoEtica },
 };
 
 // Títulos genéricos: el contenido se publica con el documento oficial.
@@ -41,7 +44,7 @@ export default function CodigoDeEticaPage() {
     {
       etiqueta: "Página web",
       contenido: sitioDisponible ? (
-        <a href="/" className="break-all text-muted-foreground transition-colors hover:text-primary">{SITIO_URL}</a>
+        <Link href="/" className="break-all text-muted-foreground transition-colors hover:text-primary">{SITIO_URL}</Link>
       ) : (
         <Dato valor={SITIO_URL} />
       ),

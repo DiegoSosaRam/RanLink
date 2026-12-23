@@ -6,10 +6,12 @@ import { TarjetaLegalPendiente } from "@/components/TarjetaLegalPendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { SolicitarDocumentoLegal } from "@/components/SolicitarDocumentoLegal";
 import { NOMBRE_COMERCIAL } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Gestión de Tráfico y Neutralidad de Red | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el código de políticas de gestión de tráfico y administración de red de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.codigoGestionRed },
 };
 
 // Títulos genéricos: el contenido de cada tema se publica con el documento oficial.

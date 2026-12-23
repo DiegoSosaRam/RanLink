@@ -27,6 +27,7 @@ import { RUTAS } from "@/lib/rutas";
 export const metadata: Metadata = {
   title: `Términos y Condiciones | ${NOMBRE_COMERCIAL}`,
   description: `Consulta los términos y condiciones de los servicios de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.terminos },
 };
 
 const RESUMEN_PENDIENTE = "Se publicará junto con el documento oficial.";

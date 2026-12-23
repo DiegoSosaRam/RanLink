@@ -5,10 +5,12 @@ import { BloquePendiente } from "@/components/BloquePendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { SolicitarDocumentoLegal } from "@/components/SolicitarDocumentoLegal";
 import { NOMBRE_COMERCIAL } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Carta de Derechos del Usuario | ${NOMBRE_COMERCIAL}`,
   description: `Consulta la carta de derechos esenciales de las personas usuarias de servicios de telecomunicaciones de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.cartaDerechos },
 };
 
 // Títulos genéricos: el detalle de cada derecho se publica con el documento oficial.

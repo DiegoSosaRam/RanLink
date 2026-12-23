@@ -7,10 +7,12 @@ import { Dato } from "@/components/Pendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { SolicitarDocumentoLegal } from "@/components/SolicitarDocumentoLegal";
 import { CORREO_CONTACTO, DOMICILIO, NOMBRE_COMERCIAL, TELEFONO } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Aviso de Privacidad | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el aviso de privacidad de ${NOMBRE_COMERCIAL} y los canales para ejercer tus derechos sobre tus datos personales.`,
+  alternates: { canonical: RUTAS.avisoPrivacidad },
 };
 
 // Títulos genéricos: el contenido de cada sección se publica con el documento oficial.

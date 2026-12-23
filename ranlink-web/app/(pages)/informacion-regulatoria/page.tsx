@@ -28,10 +28,12 @@ import {
   LINEAMIENTOS_CALIDAD_URL,
   LINEAMIENTOS_TRANSPARENCIA_URL,
 } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Información Regulatoria | ${NOMBRE_COMERCIAL}`,
   description: `Título de autorización, tarifas, equipos terminales, catálogo de trámites, procedimientos, medios de pago, mapas de cobertura y lineamientos de calidad y transparencia de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.informacionRegulatoria },
 };
 
 /** Secciones con índice, para navegar la página desde arriba. */
