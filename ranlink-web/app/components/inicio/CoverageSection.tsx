@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { Clock, ExternalLink, MapPin, Phone, Wallet } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SectionHeader } from "../SectionHeader";
+import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Wallet } from "lucide-react";
+import { Aparecer } from "../Aparecer";
 import { BloquePendiente } from "../BloquePendiente";
-import { Dato } from "../Pendiente";
+import { Dato, Pendiente } from "../Pendiente";
+import { ConsultaCobertura } from "./ConsultaCobertura";
 import {
+  CORREO_CONTACTO,
   DOMICILIO,
   HORARIO,
   MAPA_EMBED_URL,
@@ -12,142 +12,121 @@ import {
   NOMBRE_COMERCIAL,
   TELEFONO,
   ZONAS_COBERTURA,
+  correoHref,
   esPendiente,
+  telefonoHref,
   whatsappDisponible,
   whatsappHref,
 } from "@/lib/constants";
-import { RUTAS } from "@/lib/rutas";
+
+function Fila({
+  icon: Icon,
+  titulo,
+  href,
+  externo,
+  children,
+}: {
+  icon: typeof Phone;
+  titulo: string;
+  href?: string | null;
+  externo?: boolean;
+  children: React.ReactNode;
+}) {
+  const clases = "group flex items-center justify-between gap-4 border-t border-border py-3 text-sm";
+  const contenido = (
+    <>
+      <span className="flex shrink-0 items-center gap-3 text-muted-foreground">
+        <Icon className="h-4 w-4 text-primary transition-transform group-hover:rotate-12 group-hover:scale-125" />
+        {titulo}
+      </span>
+      <span className="min-w-0 break-words text-right font-semibold">{children}</span>
+    </>
+  );
+
+  return href ? (
+    <a href={href} className={`${clases} hover:text-primary`} {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {contenido}
+    </a>
+  ) : (
+    <div className={clases}>{contenido}</div>
+  );
+}
 
 /**
- * Cobertura. Las zonas y el mapa están pendientes: se deja el espacio
- * previsto, sin inventar localidades ni polígonos.
+ * Cobertura y contacto en un solo panel. Las zonas y el mapa de cobertura están
+ * pendientes: se señalan sin inventar localidades ni polígonos.
  */
 export function CoverageSection() {
   const conWhatsApp = whatsappDisponible();
 
-  const tarjetas = [
-    { icon: Wallet, titulo: "Puntos de pago", texto: <Dato valor="PENDIENTE" /> },
-    { icon: Clock, titulo: "Horario de atención", texto: <Dato valor={HORARIO} /> },
-    { icon: Phone, titulo: "Línea directa", texto: <Dato valor={TELEFONO} /> },
-  ];
-
   return (
-    <section id="cobertura" className="hero-gradient relative scroll-mt-24 py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader
-          title="Consulta nuestra"
-          highlightedText="cobertura"
-          description="¿Quieres saber si hay servicio en tu domicilio? Revisa nuestras zonas de cobertura."
-        />
+    <section id="cobertura" className="scroll-mt-24 pb-20">
+      <Aparecer className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-2">
+          <div id="contacto" className="min-w-0 scroll-mt-24 p-6 sm:p-9">
+            <h2 className="mb-2 text-3xl font-bold">¿Llegamos a tu domicilio?</h2>
+            <p className="mb-5 text-sm text-muted-foreground">Escribe tu colonia o localidad y un asesor lo confirma.</p>
 
-        <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {tarjetas.map((t) => (
-            <div key={t.titulo} className="card-glow flex items-center gap-4 rounded-2xl border border-border bg-card p-6">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/15">
-                <t.icon className="h-7 w-7 text-primary" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-semibold text-foreground">{t.titulo}</h3>
-                <div className="mt-1 text-sm text-muted-foreground">{t.texto}</div>
-              </div>
+            <ConsultaCobertura />
+
+            <div className="mt-7">
+              <Fila icon={Phone} titulo="Teléfono" href={telefonoHref()}>
+                <Dato valor={TELEFONO} />
+              </Fila>
+              <Fila icon={MessageCircle} titulo="WhatsApp" href={conWhatsApp ? whatsappHref() : null} externo>
+                {conWhatsApp ? "Chatea con nosotros" : <Pendiente />}
+              </Fila>
+              <Fila icon={Mail} titulo="Correo" href={correoHref(CORREO_CONTACTO)}>
+                <Dato valor={CORREO_CONTACTO} />
+              </Fila>
+              <Fila icon={Clock} titulo="Horario de atención">
+                <Dato valor={HORARIO} />
+              </Fila>
+              <Fila icon={Wallet} titulo="Puntos de pago">
+                <Pendiente />
+              </Fila>
+              <Fila icon={MapPin} titulo="Zonas con cobertura">
+                {ZONAS_COBERTURA.length === 0 ? (
+                  <Pendiente />
+                ) : (
+                  ZONAS_COBERTURA.map((z) => (z.tecnologia ? `${z.nombre} (${z.tecnologia})` : z.nombre)).join(", ")
+                )}
+              </Fila>
+              <Fila icon={MapPin} titulo="Mapa de cobertura">
+                <Pendiente />
+              </Fila>
             </div>
-          ))}
-        </div>
+          </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <h3 className="mb-6 text-center text-xl font-bold text-foreground">Zonas con cobertura</h3>
-
-          {ZONAS_COBERTURA.length === 0 ? (
-            <BloquePendiente
-              titulo="Zonas de cobertura pendientes de publicación"
-              descripcion="Aquí aparecerán las localidades donde se presta el servicio."
-              className="mx-auto max-w-2xl"
-            />
+          {esPendiente(DOMICILIO) ? (
+            <BloquePendiente titulo="Ubicación del centro de atención pendiente" className="m-6 min-h-[320px]" />
           ) : (
-            <div className="mx-auto grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
-              {ZONAS_COBERTURA.map((zona) => (
-                <div key={zona.nombre} className="flex items-center gap-2 rounded-xl border border-border bg-background p-4">
-                  <span className="h-2 w-2 rounded-full bg-secondary" />
-                  <span className="text-sm font-medium text-foreground">{zona.nombre}</span>
-                  {zona.tecnologia && (
-                    <span className="ml-auto rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {zona.tecnologia}
-                    </span>
-                  )}
-                </div>
-              ))}
+            <div className="flex min-h-[420px] min-w-0 flex-col border-border max-lg:border-t lg:border-l">
+              <div className="p-5">
+                <h3 className="text-sm font-bold">Centro de atención a clientes</h3>
+                <p className="text-sm text-muted-foreground">{DOMICILIO}</p>
+              </div>
+              <iframe
+                title={`Ubicación del centro de atención de ${NOMBRE_COMERCIAL}`}
+                src={MAPA_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="min-h-[320px] w-full flex-1 border-0"
+              />
+              <a
+                href={MAPA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 border-t border-border px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-muted"
+              >
+                <MapPin className="h-4 w-4" />
+                Abrir en Google Maps
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           )}
-
-          {/* Espacio previsto para el mapa de cobertura */}
-          <BloquePendiente
-            titulo="Mapa de cobertura pendiente"
-            descripcion="En este espacio se mostrará el mapa con las zonas de servicio."
-            className="mt-8 min-h-[280px]"
-          />
-
-          {/* Centro de atención a clientes */}
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
-            <div className="flex flex-col justify-center rounded-2xl border border-border bg-background p-6 sm:p-8">
-              <h4 className="mb-6 text-lg font-bold text-foreground">Centro de atención a clientes</h4>
-              <div className="space-y-5">
-                {[
-                  { icon: MapPin, titulo: "Domicilio", valor: DOMICILIO },
-                  { icon: Clock, titulo: "Horario de atención", valor: HORARIO },
-                  { icon: Phone, titulo: "Teléfono y WhatsApp", valor: TELEFONO },
-                ].map((fila) => (
-                  <div key={fila.titulo} className="flex items-start gap-3">
-                    <fila.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-foreground">{fila.titulo}</p>
-                      <p className="text-sm text-muted-foreground">
-                        <Dato valor={fila.valor} />
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {esPendiente(DOMICILIO) ? (
-              <BloquePendiente titulo="Ubicación del centro de atención pendiente" className="min-h-[320px]" />
-            ) : (
-              <div className="flex min-h-[320px] flex-col overflow-hidden rounded-2xl border border-border">
-                <iframe
-                  title={`Ubicación del centro de atención de ${NOMBRE_COMERCIAL}`}
-                  src={MAPA_EMBED_URL}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="min-h-[320px] w-full flex-1 border-0"
-                />
-                <a
-                  href={MAPA_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 border-t border-border bg-background px-4 py-3 text-sm font-semibold text-primary transition-colors hover:bg-muted"
-                >
-                  <MapPin className="h-4 w-4" />
-                  Abrir en Google Maps
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-8 text-center">
-            <p className="mb-4 text-muted-foreground">¿No encuentras tu zona? Contáctanos para verificar disponibilidad.</p>
-            <Button asChild variant="gold">
-              {conWhatsApp ? (
-                <a href={whatsappHref("Hola, quisiera consultar la cobertura en mi zona.")} target="_blank" rel="noopener noreferrer">
-                  Consultar cobertura
-                </a>
-              ) : (
-                <Link href={RUTAS.quieroContratar}>Solicitar información</Link>
-              )}
-            </Button>
-          </div>
         </div>
-      </div>
+      </Aparecer>
     </section>
   );
 }

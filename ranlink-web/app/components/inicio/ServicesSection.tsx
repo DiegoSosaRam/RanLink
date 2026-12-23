@@ -1,51 +1,50 @@
 import Link from "next/link";
-import { Building2, Wifi } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { BackgroundDecorations } from "../BackgroundDecorations";
-import { SectionHeader } from "../SectionHeader";
-import { NOMBRE_COMERCIAL } from "@/lib/constants";
+import { ArrowRight, Building2, Home } from "lucide-react";
+import { Aparecer } from "../Aparecer";
 import { RUTAS } from "@/lib/rutas";
 
 const SERVICIOS = [
   {
-    icon: Wifi,
+    icon: Home,
     titulo: "Internet hogar",
-    descripcion: `Conecta a toda tu familia con ${NOMBRE_COMERCIAL}. Revisa los planes disponibles para tu hogar y elige el que mejor se adapte a ti.`,
+    descripcion: "Planes pensados para conectar a toda la familia.",
     cta: "Ver planes",
     href: "/#planes",
   },
   {
     icon: Building2,
     titulo: "Internet empresarial",
-    descripcion: "Conectividad para tu negocio. Cuéntanos qué necesitas y un asesor te preparará una cotización.",
+    descripcion: "Cuéntanos qué necesita tu negocio y un asesor prepara una cotización.",
     cta: "Cotizar",
     href: RUTAS.empresarial,
   },
 ];
 
+/** Franja compacta: los dos servicios, sin repetir los planes. */
 export function ServicesSection() {
   return (
-    <section id="servicios" className="hero-gradient relative scroll-mt-24 overflow-hidden py-24">
-      <BackgroundDecorations variant="mixed" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader title="Nuestros" highlightedText="servicios" description="Soluciones de conectividad para hogares y empresas." />
-
-        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-8 md:grid-cols-2">
-          {SERVICIOS.map((servicio) => (
-            <div key={servicio.titulo} className="card-glow group relative flex flex-col rounded-2xl border border-border bg-card/80 p-8 backdrop-blur-sm">
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 transition-transform duration-300 group-hover:scale-110">
-                <servicio.icon className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="mb-3 text-xl font-bold text-foreground">{servicio.titulo}</h3>
-              <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">{servicio.descripcion}</p>
-              <Button asChild variant="gold" size="sm" className="w-full">
-                <Link href={servicio.href}>{servicio.cta}</Link>
-              </Button>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section id="servicios" className="scroll-mt-24 border-y border-border bg-card">
+      <Aparecer className="mx-auto grid max-w-6xl grid-cols-1 px-4 sm:px-6 md:grid-cols-2">
+        {SERVICIOS.map((servicio) => (
+          <Link
+            key={servicio.titulo}
+            href={servicio.href}
+            className="group flex items-start gap-4 border-border py-8 max-md:[&+a]:border-t md:[&+a]:border-l md:[&+a]:pl-8 md:first:pr-8"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted text-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+              <servicio.icon className="h-6 w-6" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-lg font-bold">{servicio.titulo}</span>
+              <span className="block text-sm text-muted-foreground">{servicio.descripcion}</span>
+              <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                {servicio.cta}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </span>
+          </Link>
+        ))}
+      </Aparecer>
     </section>
   );
 }

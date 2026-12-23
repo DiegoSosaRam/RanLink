@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CaptchaOpcional } from "@/components/CaptchaOpcional";
+import { CLAVE_COLONIA } from "@/components/inicio/ConsultaCobertura";
 import { CORREO_CONTACTO, PLANES } from "@/lib/constants";
 import { RUTAS } from "@/lib/rutas";
 import {
@@ -36,6 +37,18 @@ export function FormularioContratacion() {
     consentimiento: false,
   });
   const [captcha, setCaptcha] = useState<string | null>(null);
+
+  // Lo elegido en la portada llega ya capturado: el plan en la dirección y la
+  // colonia en la sesión, para que no quede en el historial ni en los registros.
+  useEffect(() => {
+    const pedido = new URLSearchParams(window.location.search).get("plan");
+    const plan = PLANES.find((p) => p.nombre === pedido)?.nombre;
+    const colonia = sessionStorage.getItem(CLAVE_COLONIA);
+    if (!plan && !colonia) return;
+    // Se lee después de hidratar porque el HTML estático no conoce estos datos.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDatos((prev) => ({ ...prev, plan: plan ?? prev.plan, domicilio: prev.domicilio || (colonia ?? "") }));
+  }, []);
 
   const cambiar = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -100,7 +113,9 @@ export function FormularioContratacion() {
 
       <div className="space-y-2">
         <label htmlFor="plan" className={etiqueta}>Plan de interés</label>
-        <Select value={datos.plan} onValueChange={(v) => setDatos((prev) => ({ ...prev, plan: v }))}>
+        {/* Radix avisa con "" al fijar el valor desde fuera antes de montar las
+            opciones; sin este filtro se borra el plan elegido en la portada. */}
+        <Select value={datos.plan} onValueChange={(v) => v && setDatos((prev) => ({ ...prev, plan: v }))}>
           <SelectTrigger id="plan" className="h-10 w-full">
             <SelectValue placeholder="Selecciona" />
           </SelectTrigger>
