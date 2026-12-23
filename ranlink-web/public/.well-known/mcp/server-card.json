@@ -1,0 +1,15 @@
+{
+  "name": "ranlink",
+  "version": "1.0.0",
+  "serverInfo": { "name": "ranlink", "version": "1.0.0" },
+  "description": "Consulta de planes de internet y contacto de Ranlink (solo lectura).",
+  "protocolVersion": "2025-06-18",
+  "endpoint": "https://ranlinktelecom.mx/mcp.php",
+  "transport": { "type": "streamable-http", "endpoint": "/mcp.php" },
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false },
+  "tools": [
+    { "name": "consultar_planes", "description": "Planes de internet para hogar con velocidad y precio mensual en MXN.", "inputSchema": { "type": "object", "properties": {} } },
+    { "name": "consultar_contacto", "description": "Domicilio y medios de contacto.", "inputSchema": { "type": "object", "properties": {} } }
+  ]
+}

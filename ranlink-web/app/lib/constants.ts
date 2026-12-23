@@ -17,22 +17,27 @@ export const TITULAR = 'PENDIENTE';
 export const RFC = 'PENDIENTE';
 
 /**
- * Domicilio del centro de atención a clientes (esquina Allende y Constitución).
+ * Domicilio del centro de atención a clientes (calle Constitución 27).
  * Pendiente confirmar si también es el domicilio legal que va en contratos.
  */
-export const DOMICILIO = 'Allende, San Jerónimo, 70110 Cd. Ixtepec, Oax.';
+export const DOMICILIO = 'Constitución 27, 4ta, 70110 Cd. Ixtepec, Oax.';
+/** El mismo domicilio separado en partes, para los datos estructurados. */
+export const DOMICILIO_PARTES = {
+  calle: 'Constitución 27, 4ta',
+  codigoPostal: '70110',
+  localidad: 'Cd. Ixtepec',
+  estado: 'Oaxaca',
+  pais: 'MX',
+};
 /** Versión corta para espacios reducidos. */
 export const DOMICILIO_CORTO = 'Cd. Ixtepec, Oax.';
 
-/**
- * Plus Code de Google del centro de atención. Se usa para el mapa porque es
- * más preciso que la dirección escrita, que no tiene número exterior.
- */
-export const UBICACION_PLUS_CODE = 'HV6X+47 Cd. Ixtepec, Oaxaca';
+/** Punto exacto del centro de atención en Google Maps. */
+export const UBICACION_COORDENADAS = '16.566145,-95.101107';
 /** Mapa embebido de Google Maps (no requiere clave de API). */
-export const MAPA_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(UBICACION_PLUS_CODE)}&output=embed`;
+export const MAPA_EMBED_URL = `https://www.google.com/maps?q=${UBICACION_COORDENADAS}&z=18&output=embed`;
 /** Enlace para abrir la ubicación en Google Maps o en la app del teléfono. */
-export const MAPA_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(UBICACION_PLUS_CODE)}`;
+export const MAPA_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(UBICACION_COORDENADAS)}`;
 
 export const HORARIO = 'PENDIENTE';
 
@@ -43,7 +48,8 @@ export const CORREO_CONTACTO = 'PENDIENTE';
 export const CORREO_SOPORTE = 'PENDIENTE';
 export const CORREO_FACTURACION = 'PENDIENTE';
 
-export const SITIO_URL = 'https://PENDIENTE';
+/** Dominio publicado, sin diagonal final. */
+export const SITIO_URL = 'https://ranlinktelecom.mx';
 
 /** Redes sociales oficiales. Vacío hasta tener las URL reales. */
 export const REDES_SOCIALES: { red: 'facebook' | 'instagram' | 'tiktok' | 'x' | 'youtube' | 'linkedin'; url: string }[] = [];

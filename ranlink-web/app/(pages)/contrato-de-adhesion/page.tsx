@@ -18,10 +18,12 @@ import {
   correoHref,
   telefonoHref,
 } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Contrato de Adhesión | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el contrato de adhesión de ${NOMBRE_COMERCIAL} y verifica su registro ante PROFECO.`,
+  alternates: { canonical: RUTAS.contratoAdhesion },
 };
 
 // Títulos genéricos: el resumen de cada punto se publica con el contrato oficial.

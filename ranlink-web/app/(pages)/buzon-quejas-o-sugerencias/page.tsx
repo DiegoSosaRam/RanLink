@@ -5,10 +5,12 @@ import { Dato } from "@/components/Pendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { FormularioQuejas } from "@/components/FormularioQuejas";
 import { CORREO_CONTACTO, CORREO_SOPORTE, NOMBRE_COMERCIAL, correoHref, esPendiente } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Buzón de quejas o sugerencias | ${NOMBRE_COMERCIAL}`,
   description: `Envía tu queja o sugerencia a ${NOMBRE_COMERCIAL} y consulta el procedimiento de atención de quejas.`,
+  alternates: { canonical: RUTAS.buzonQuejas },
 };
 
 export default function BuzonQuejasPage() {

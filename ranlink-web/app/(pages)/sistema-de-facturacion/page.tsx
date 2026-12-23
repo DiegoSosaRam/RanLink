@@ -29,10 +29,12 @@ import {
   esPendiente,
   correoHref,
 } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Sistema de Facturación | ${NOMBRE_COMERCIAL}`,
   description: `Gestiona tus pagos y solicita tus facturas electrónicas de ${NOMBRE_COMERCIAL} de forma rápida y sencilla.`,
+  alternates: { canonical: RUTAS.facturacion },
 };
 
 /** Datos que se piden para emitir una factura válida. */

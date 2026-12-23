@@ -5,10 +5,12 @@ import { TarjetaLegalPendiente } from "@/components/TarjetaLegalPendiente";
 import { DocumentoOficialVisor } from "@/components/DocumentoOficialVisor";
 import { SolicitarDocumentoLegal } from "@/components/SolicitarDocumentoLegal";
 import { NOMBRE_COMERCIAL } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Código de Ética de Comercio Electrónico | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el código de ética en materia de comercio electrónico de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.codigoEticaComercioElectronico },
 };
 
 // Títulos genéricos: el contenido de cada sección se publica con el documento oficial.

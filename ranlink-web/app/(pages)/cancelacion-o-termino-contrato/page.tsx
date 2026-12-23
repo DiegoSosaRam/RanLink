@@ -14,10 +14,12 @@ import {
   whatsappDisponible,
   whatsappHref,
 } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Cancelación o Término de Contrato | ${NOMBRE_COMERCIAL}`,
   description: `Información sobre el proceso de cancelación y terminación de los servicios de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.cancelacion },
 };
 
 /** Estructura de pasos; los detalles operativos de cada empresa quedan pendientes. */

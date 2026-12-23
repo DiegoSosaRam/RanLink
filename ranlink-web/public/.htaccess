@@ -1,0 +1,19 @@
+ErrorDocument 404 /404.html
+AddType text/markdown .md
+AddCharset utf-8 .md
+
+# La portada en Markdown para quien la pide así.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^(index\.html)?$ index.md [L]
+</IfModule>
+
+# Anuncia llms.txt y la versión Markdown solo en la portada.
+<IfModule mod_setenvif.c>
+SetEnvIf Request_URI "^/(index\.(html|md))?$" ES_PORTADA
+</IfModule>
+<IfModule mod_headers.c>
+Header add Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate" env=ES_PORTADA
+Header append Vary Accept env=ES_PORTADA
+</IfModule>

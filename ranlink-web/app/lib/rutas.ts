@@ -4,6 +4,9 @@
  */
 export const RUTAS = {
   inicio: '/',
+  // /about/ va en inglés porque los escáneres solo reconocen esa ruta.
+  nosotros: '/about/',
+  contacto: '/contacto/',
   quieroContratar: '/quiero-contratar/',
   requisitos: '/requisitos-de-contratacion/',
   empresarial: '/empresarial/',

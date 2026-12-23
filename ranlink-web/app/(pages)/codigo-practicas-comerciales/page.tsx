@@ -24,6 +24,7 @@ import { RUTAS } from "@/lib/rutas";
 export const metadata: Metadata = {
   title: `Código de Prácticas Comerciales | ${NOMBRE_COMERCIAL}`,
   description: `Consulta el código de prácticas comerciales de ${NOMBRE_COMERCIAL}.`,
+  alternates: { canonical: RUTAS.codigoPracticasComerciales },
 };
 
 // Documentos relacionados: solo se enlazan páginas que existen en el sitio.

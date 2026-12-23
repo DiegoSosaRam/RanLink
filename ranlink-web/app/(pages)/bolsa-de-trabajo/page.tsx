@@ -4,10 +4,12 @@ import { PageHero } from "@/components/PageHero";
 import { Dato } from "@/components/Pendiente";
 import { FormularioBolsaTrabajo } from "@/components/FormularioBolsaTrabajo";
 import { CORREO_CONTACTO, DOMICILIO, NOMBRE_COMERCIAL, TELEFONO, telefonoHref } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Bolsa de trabajo | ${NOMBRE_COMERCIAL}`,
   description: `Postúlate para formar parte del equipo de ${NOMBRE_COMERCIAL}: déjanos tus datos y adjunta tu CV en el correo.`,
+  alternates: { canonical: RUTAS.bolsaTrabajo },
 };
 
 export default function BolsaTrabajoPage() {

@@ -5,9 +5,10 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MediosDePagoWidget } from "@/components/MediosDePagoWidget";
-import { NOMBRE_COMERCIAL } from "@/lib/constants";
+import { NOMBRE_COMERCIAL, SITIO_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITIO_URL),
   title: NOMBRE_COMERCIAL,
   description: `PENDIENTE: descripción del servicio de ${NOMBRE_COMERCIAL}.`,
 };

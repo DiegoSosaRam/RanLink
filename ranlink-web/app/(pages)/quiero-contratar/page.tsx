@@ -4,10 +4,12 @@ import { PageHero } from "@/components/PageHero";
 import { Dato } from "@/components/Pendiente";
 import { FormularioContratacion } from "@/components/FormularioContratacion";
 import { CORREO_CONTACTO, DOMICILIO, NOMBRE_COMERCIAL, TELEFONO } from "@/lib/constants";
+import { RUTAS } from "@/lib/rutas";
 
 export const metadata: Metadata = {
   title: `Quiero contratar | ${NOMBRE_COMERCIAL}`,
   description: `Solicita la contratación del servicio de internet de ${NOMBRE_COMERCIAL}: déjanos tus datos y te contactaremos.`,
+  alternates: { canonical: RUTAS.quieroContratar },
 };
 
 export default function QuieroContratarPage() {
