@@ -33,11 +33,11 @@ export const DOMICILIO_PARTES = {
 export const DOMICILIO_CORTO = 'Cd. Ixtepec, Oax.';
 
 /** Punto exacto del centro de atención en Google Maps. */
-export const UBICACION_COORDENADAS = '16.5659044,-95.1010845';
+export const UBICACION_COORDENADAS = '16.566145,-95.101107';
 /** Mapa embebido de Google Maps (no requiere clave de API). */
 export const MAPA_EMBED_URL = `https://www.google.com/maps?q=${UBICACION_COORDENADAS}&z=18&output=embed`;
 /** Enlace para abrir la ubicación en Google Maps o en la app del teléfono. */
-export const MAPA_URL = 'https://maps.app.goo.gl/S3WG7EUg7mQSpUBj7';
+export const MAPA_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(UBICACION_COORDENADAS)}`;
 
 export const HORARIO = 'PENDIENTE';
 
